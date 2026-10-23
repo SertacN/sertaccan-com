@@ -7,13 +7,6 @@ const TICK_MS = 100;
 const CELL = 4;
 // Opacity of a pulse's head and the cells trailing behind it.
 const TRAIL = [1, 0.55, 0.3, 0.12];
-// Below this gutter width the side traces switch to a thin, compact layout.
-const FULL_GUTTER = 96;
-// Width of the compact trace, matching the page's side padding on small screens.
-const COMPACT_GUTTER = 24;
-// Where the branch meets the section, measured from the section's top.
-const BRANCH_Y = 120;
-const BUS_LOOP = 1400;
 const WIRE_HEIGHT = 56;
 const WIRE_MIN_WIDTH = 664;
 const COLUMN_GAP = 24;
@@ -93,94 +86,7 @@ function useWidth(ref: RefObject<Element | null>, measure: (el: Element) => numb
     return width;
 }
 
-// Gutter between the section's edge and the viewport edge; the layout is centered, so both sides match.
-const measureGutter = (el: Element) => el.getBoundingClientRect().left;
 const measureWidth = (el: Element) => el.getBoundingClientRect().width;
-
-/**
- * A circuit trace living in the page gutter next to a section: a vertical bus with
- * data pulses and a branch that ends in a pad, which lights up when a pulse arrives.
- * Place inside a `relative` section; `phase` offsets the timing between sections.
- */
-export function SideCircuit({ side, phase }: { side: "left" | "right"; phase: number }) {
-    const anchorRef = useRef<HTMLSpanElement>(null);
-    const { tick, live } = useTick(anchorRef);
-    const gutter = useWidth(anchorRef, measureGutter);
-
-    let svg: ReactElement | null = null;
-    if (gutter >= COMPACT_GUTTER) {
-        const compact = gutter < FULL_GUTTER;
-        const G = compact ? COMPACT_GUTTER : gutter;
-        const Y = BRANCH_Y;
-        const bx = compact ? CELL : snap(G * 0.35);
-        const ex = compact ? 12 : G - 28;
-        const branch = compact
-            ? cellsPath([
-                  [bx, Y - 8],
-                  [bx + 8, Y],
-              ])
-            : cellsPath([
-                  [bx, Y - 24],
-                  [bx + 24, Y],
-                  [ex, Y],
-              ]);
-        const cycle = branch.length + 34;
-        const head = live ? (tick + phase * 11) % cycle : -99;
-        const lit = head >= branch.length - 1 && head < branch.length + 8;
-
-        svg = (
-            <svg
-                aria-hidden="true"
-                width={G}
-                height="100%"
-                shapeRendering="crispEdges"
-                className="pointer-events-none absolute top-0 h-full"
-                // Pinned to the viewport edge, so the compact trace hugs the screen border.
-                style={side === "left" ? { left: -gutter } : { right: -gutter, transform: "scaleX(-1)" }}
-            >
-                <rect x={bx} y={0} width={CELL} height="100%" className="fill-pixel-line" />
-                <Trace cells={branch} id="b" />
-                {[0, 1].map((i) => (
-                    <rect
-                        key={`j${i}`}
-                        x={bx - CELL}
-                        y={snap(Y + 200 + i * 260)}
-                        width={12}
-                        height={CELL}
-                        className="fill-pixel-line"
-                    />
-                ))}
-                <rect x={ex} y={Y - CELL} width={12} height={12} className="fill-pixel-line" />
-                <rect
-                    x={ex + CELL}
-                    y={Y}
-                    width={CELL}
-                    height={CELL}
-                    className={lit ? "fill-primary" : "fill-background"}
-                />
-                {live &&
-                    [0, 700].map((offset) => {
-                        const y = snap((tick * 8 + phase * 173 + offset) % BUS_LOOP);
-                        return TRAIL.map((opacity, j) => (
-                            <Cell
-                                key={`v${offset}${j}`}
-                                p={[bx, y - j * CELL]}
-                                className="fill-primary"
-                                opacity={opacity}
-                            />
-                        ));
-                    })}
-                {live && <Pulse cells={branch} head={head} id="bp" />}
-            </svg>
-        );
-    }
-
-    return (
-        <span ref={anchorRef} className="pointer-events-none absolute inset-0">
-            {svg}
-        </span>
-    );
-}
 
 /**
  * Two wires leaving the bottom of a two-column row, merging at a junction and
