@@ -8,11 +8,12 @@ export const techstack: Tech[] = [
     // Frontend
     { name: "TypeScript", category: "Frontend", level: "advanced" },
     { name: "NextJS", category: "Frontend", level: "advanced" },
-    { name: "Angular", category: "Frontend", level: "intermediate" },
-    { name: "SvelteKit", category: "Frontend", level: "beginner" },
+    { name: "Angular", category: "Frontend", level: "beginner" },
+    { name: "SvelteKit", category: "Frontend", level: "intermediate" },
     { name: "HTML/CSS", category: "Frontend", level: "advanced" },
 
     // Backend
+    { name: "ASP.NET Core", category: "Backend", level: "advanced" },
     { name: "Node.js", category: "Backend", level: "advanced" },
     { name: "NestJS", category: "Backend", level: "advanced" },
     { name: "ExpressJS", category: "Backend", level: "advanced" },
@@ -21,6 +22,7 @@ export const techstack: Tech[] = [
 
     // Database
     { name: "PostgreSQL", category: "Database", level: "advanced" },
+    { name: "MSSQL", category: "Database", level: "advanced" },
     { name: "Redis", category: "Database", level: "intermediate" },
 
     // DevOps

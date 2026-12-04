@@ -24,7 +24,7 @@
     "about": {
         "title": "About",
         "about_p1": "Hi! I'm Sertaç, a software developer based in Istanbul.",
-        "about_p2": "Professionally, I build full-stack projects. But the best part is, I don't close the screen when work is done — exploring new things through my own projects, building something from scratch, that's a passion of its own.",
+        "about_p2": "Professionally, I build full-stack projects, mostly with .NET. But the best part is, I don't close the screen when work is done — exploring new things through my own projects, building something from scratch, that's a passion of its own.",
         "about_p3": "Behind that curiosity is a simple feeling: watching an abstract idea in your head slowly turn into something that actually works. Imagining the moment someone opens it for the first time. That feeling is what keeps bringing me back to the desk.",
         "about_p4": "Managing everything from start to finish on my own projects — making every decision yourself, finding every bug yourself — taught me that software is about more than just writing code. Professionally, I know firsthand what a great team can accomplish together.",
         "about_p5": "Getting the foundation right matters a lot to me — a well-thought-out architecture makes everything easier down the road. Building clean, sustainable things that respect both the code and the user; that's my priority in every project.",
@@ -39,8 +39,10 @@
     "tech_stack": {
         "title": "Tech Stack",
         "main_gear": "Main gear",
-        "main_backend": "I write APIs and services on the backend with Node.js.",
-        "main_frontend": "I usually build interfaces with Next.js.",
+        "main_csharp_context": "At work",
+        "main_csharp": "I write APIs and services for enterprise projects with ASP.NET Core (.NET).",
+        "main_typescript_context": "Side projects",
+        "main_typescript": "For my small and mid-sized projects, I use TypeScript with Node.js and Next.js, out of curiosity for a different ecosystem outside work.",
         "level_advanced": "Advanced",
         "level_intermediate": "Intermediate",
         "level_beginner": "Beginner"

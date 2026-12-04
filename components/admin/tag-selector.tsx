@@ -25,6 +25,14 @@ const TAGS = [
     "python",
     "rabbitmq",
     "bullmq",
+    "c#",
+    ".net",
+    "asp.net core",
+    "mssql",
+    "scalar",
+    "openapi",
+    "firebase",
+    "jwt",
 ];
 
 export default function TagSelector({ error, defaultValue }: { error?: string; defaultValue?: string[] }) {

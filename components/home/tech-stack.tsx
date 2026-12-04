@@ -16,8 +16,8 @@ const grouped = categories.reduce(
 
 // Highlighted core tools; `name` must match a key known to getTechIcon.
 const MAIN_STACK = [
-    { name: "Node.js", label: "Node.js", category: "Backend", descKey: "main_backend" },
-    { name: "NextJS", label: "Next.js", category: "Frontend", descKey: "main_frontend" },
+    { name: "C#", label: "C#", contextKey: "main_csharp_context", descKey: "main_csharp" },
+    { name: "TypeScript", label: "TypeScript", contextKey: "main_typescript_context", descKey: "main_typescript" },
 ] as const;
 
 const LEVELS: Tech["level"][] = ["advanced", "intermediate", "beginner"];
@@ -76,11 +76,8 @@ export default async function TechStack() {
                                     <TechIcon icon={getTechIcon(item.name)} name={item.name} size={40} />
                                 </div>
                                 <div className="flex min-w-0 flex-col gap-2">
-                                    <span
-                                        lang="en"
-                                        className="font-mono text-xs font-bold tracking-widest text-primary uppercase"
-                                    >
-                                        {item.category}
+                                    <span className="font-mono text-xs font-bold tracking-widest text-primary uppercase">
+                                        {t(item.contextKey)}
                                     </span>
                                     <span className="font-pixel text-[44px] leading-[0.9] text-foreground">
                                         {item.label}

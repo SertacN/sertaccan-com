@@ -20,8 +20,13 @@ import {
     siExpress,
     siPython,
     siRabbitmq,
+    siDotnet,
+    siScalar,
+    siOpenapiinitiative,
+    siFirebase,
+    siJsonwebtokens,
 } from "simple-icons";
-import { bullmqIcon, type TechIcon } from "./custom-tech-icons";
+import { bullmqIcon, csharpIcon, mssqlIcon, type TechIcon } from "./custom-tech-icons";
 
 const ICON_MAP: Record<string, TechIcon> = {
     sveltekit: siSvelte,
@@ -47,6 +52,14 @@ const ICON_MAP: Record<string, TechIcon> = {
     python: siPython,
     rabbitmq: siRabbitmq,
     bullmq: bullmqIcon,
+    "c#": csharpIcon,
+    "asp.net core": siDotnet,
+    mssql: mssqlIcon,
+    ".net": siDotnet,
+    scalar: siScalar,
+    openapi: siOpenapiinitiative,
+    firebase: siFirebase,
+    jwt: siJsonwebtokens,
 };
 
 const DARK_COLOR_OVERRIDES: Record<string, string> = {
@@ -55,6 +68,8 @@ const DARK_COLOR_OVERRIDES: Record<string, string> = {
     "github actions": "FFFFFF",
     nextjs: "FFFFFF",
     expressjs: "FFFFFF",
+    scalar: "FFFFFF",
+    jwt: "FFFFFF",
 };
 
 export function getTechIcon(name: string): TechIcon | null {
