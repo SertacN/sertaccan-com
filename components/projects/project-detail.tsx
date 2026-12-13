@@ -25,7 +25,7 @@ export default async function ProjectDetail({ slug }: { slug: string }) {
     const { key: statusKey, className: statusClassName } = statusConfig[p.status];
 
     return (
-        <main className="mx-auto max-w-4xl py-4">
+        <div className="py-4">
             <Link
                 href={`/${locale}/projects`}
                 className="mb-8 inline-block font-mono text-xs text-muted-foreground transition-colors duration-150 hover:text-text"
@@ -34,7 +34,7 @@ export default async function ProjectDetail({ slug }: { slug: string }) {
             </Link>
 
             {p.imageUrl ? (
-                <div className="relative mb-8 h-64 w-full overflow-hidden rounded border border-border">
+                <div className="relative mb-8 aspect-video w-full overflow-hidden rounded border border-border">
                     <Image
                         src={p.imageUrl}
                         alt={p.title}
@@ -44,7 +44,7 @@ export default async function ProjectDetail({ slug }: { slug: string }) {
                     />
                 </div>
             ) : (
-                <div className="mb-8 h-64 w-full rounded border border-border bg-surface" />
+                <div className="mb-8 aspect-video w-full rounded border border-border bg-surface" />
             )}
 
             <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -111,6 +111,6 @@ export default async function ProjectDetail({ slug }: { slug: string }) {
                     <ReactMarkdown remarkPlugins={[remarkGfm]}>{longDescription}</ReactMarkdown>
                 </article>
             )}
-        </main>
+        </div>
     );
 }

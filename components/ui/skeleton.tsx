@@ -65,12 +65,12 @@ export function ProjectSliderSkeleton({ count = 3 }: { count?: number }) {
 
 export function ProjectDetailSkeleton() {
     return (
-        <main className="mx-auto max-w-4xl py-4">
+        <div className="py-4">
             {/* back link */}
             <Skeleton className="mb-8 h-3 w-32" />
 
             {/* hero image */}
-            <Skeleton className="mb-8 h-64 w-full rounded" />
+            <Skeleton className="mb-8 aspect-video w-full rounded" />
 
             {/* title + status */}
             <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -102,6 +102,6 @@ export function ProjectDetailSkeleton() {
                     <Skeleton key={i} className="h-3" style={{ width: `${pct}%` }} />
                 ))}
             </div>
-        </main>
+        </div>
     );
 }
